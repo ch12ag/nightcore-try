@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nightcore Video Generator</title>
+
+    <!-- ✅ Use ONE stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- OR use "styles.css" if that’s your active file -->
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">🎵 Nightcore Generator</h1>
+            <p class="app-subtitle">Professional Video Creation Studio</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Drop Zones Section -->
+            <section class="drop-zones-section">
+                <div class="drop-zone-container">
+
+                    <!-- Media Files Drop Zone -->
+                    <div class="drop-zone media-drop-zone" id="mediaDropZone">
+                        <div class="drop-zone-content">
+                            <div class="drop-zone-icon">🎬</div>
+                            <h3>Media Files</h3>
+                            <p>Drop images, GIFs, or videos here</p>
+                            <span class="supported-formats">JPG, PNG, GIF, MP4, WEBM, MOV</span>
+                            <input type="file" id="mediaInput" accept=".jpg,.jpeg,.png,.gif,.mp4,.webm,.mov" hidden>
+                            <button class="browse-btn" onclick="document.getElementById('mediaInput').click()">Browse Files</button>
+                        </div>
+                        <div class="file-preview" id="mediaPreview"></div>
+                    </div>
+
+                    <!-- Audio Files Drop Zone -->
+                    <div class="drop-zone audio-drop-zone" id="audioDropZone">
+                        <div class="drop-zone-content">
+                            <div class="drop-zone-icon">🎵</div>
+                            <h3>Audio Files</h3>
+                            <p>Drop music files here</p>
+                            <span class="supported-formats">MP3, WAV, M4A, OGG, FLAC</span>
+                            <input type="file" id="audioInput" accept=".mp3,.wav,.m4a,.ogg,.flac" hidden>
+                            <button class="browse-btn" onclick="document.getElementById('audioInput').click()">Browse Files</button>
+                        </div>
+                        <div class="file-preview" id="audioPreview"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Settings Panel -->
+            <section class="settings-section">
+                <div class="settings-panel">
+                    <div class="settings-tabs">
+                        <button class="tab-btn active" data-tab="audio"><span class="tab-icon">🎵</span>Audio</button>
+                        <button class="tab-btn" data-tab="visual"><span class="tab-icon">🎨</span>Visual</button>
+                        <button class="tab-btn" data-tab="effects"><span class="tab-icon">✨</span>Effects</button>
+                    </div>
+
+                    <div class="settings-content">
+                        <!-- Audio Tab -->
+                        <div class="tab-content active" id="audioTab">
+                            <div class="setting-group">
+                                <label for="speedSlider">Speed: <span id="speedValue">135%</span></label>
+                                <input type="range" id="speedSlider" min="110" max="160" value="135" class="slider">
+                            </div>
+                            <div class="setting-group">
+                                <label for="pitchSlider">Pitch: <span id="pitchValue">+4</span> semitones</label>
+                                <input type="range" id="pitchSlider" min="0" max="8" value="4" class="slider">
+                            </div>
+                            <div class="setting-group">
+                                <label class="toggle-label">
+                                    <input type="checkbox" id="bassBoost" checked>
+                                    <span class="toggle-slider"></span>
+                                    Bass Boost
+                                </label>
+                            </div>
+                            <div class="setting-group">
+                                <label for="reverbSlider">Reverb: <span id="reverbValue">20%</span></label>
+                                <input type="range" id="reverbSlider" min="0" max="50" value="20" class="slider">
+                            </div>
+                        </div>
+
+                        <!-- Visual Tab -->
+                        <div class="tab-content" id="visualTab">
+                            <div class="setting-group">
+                                <label for="animationSlider">Animation Intensity: <span id="animationValue">75%</span></label>
+                                <input type="range" id="animationSlider" min="25" max="100" value="75" class="slider">
+                            </div>
+                            <div class="setting-group">
+                                <label class="toggle-label">
+                                    <input type="checkbox" id="colorShift" checked>
+                                    <span class="toggle-slider"></span>
+                                    Color Shift
+                                </label>
+                            </div>
+                            <div class="setting-group">
+                                <label for="backgroundEffect">Background Effect:</label>
+                                <select id="backgroundEffect" class="form-control">
+                                    <option value="pulse">Pulse</option>
+                                    <option value="wave">Wave</option>
+                                    <option value="zoom">Zoom</option>
+                                    <option value="rotate">Rotate</option>
+                                    <option value="kaleidoscope">Kaleidoscope</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Effects Tab -->
+                        <div class="tab-content" id="effectsTab">
+                            <div class="setting-group">
+                                <label class="toggle-label">
+                                    <input type="checkbox" id="particleEffects" checked>
+                                    <span class="toggle-slider"></span>
+                                    Particle Effects
+                                </label>
+                            </div>
+                            <div class="setting-group">
+                                <label class="toggle-label">
+                                    <input type="checkbox" id="glowEffects" checked>
+                                    <span class="toggle-slider"></span>
+                                    Glow Effects
+                                </label>
+                            </div>
+                            <div class="setting-group">
+                                <label class="toggle-label">
+                                    <input type="checkbox" id="waveformOverlay" checked>
+                                    <span class="toggle-slider"></span>
+                                    Waveform Overlay
+                                </label>
+                            </div>
+                            <div class="setting-group">
+                                <label for="particleCount">Particle Count: <span id="particleCountValue">150</span></label>
+                                <input type="range" id="particleCount" min="50" max="300" value="150" class="slider">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section">
+                <div class="preview-container">
+                    <canvas id="previewCanvas" width="1280" height="720"></canvas>
+                    <div class="preview-overlay">
+                        <div class="preview-controls">
+                            <button class="control-btn" id="playPauseBtn"><span class="btn-icon">▶️</span></button>
+                            <div class="progress-container">
+                                <input type="range" id="progressBar" min="0" max="100" value="0" class="progress-slider">
+                                <div class="time-display">
+                                    <span id="currentTimeDisplay">0:00</span>
+                                    <span>/</span>
+                                    <span id="durationDisplay">0:00</span>
+                                </div>
+                            </div>
+                            <button class="control-btn" id="generatePreviewBtn">Generate Preview</button>
+                        </div>
+                        <div class="visualizer-container">
+                            <canvas id="visualizerCanvas" width="1280" height="100"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Export Section -->
+            <section class="export-section">
+                <div class="export-panel">
+                    <div class="export-settings">
+                        <div class="quality-selector">
+                            <label>Quality:</label>
+                            <div class="btn-group">
+                                <button class="quality-btn" data-quality="480">480p</button>
+                                <button class="quality-btn active" data-quality="720">720p</button>
+                                <button class="quality-btn" data-quality="1080">1080p</button>
+                            </div>
+                        </div>
+                        <div class="format-selector">
+                            <label>Format:</label>
+                            <div class="btn-group">
+                                <button class="format-btn active" data-format="webm">WebM</button>
+                                <button class="format-btn" data-format="mp4">MP4</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="export-actions">
+                        <button class="btn btn--primary export-btn" id="exportBtn">
+                            <span class="btn-text">Export Video</span>
+                            <div class="loading-spinner hidden"></div>
+                        </button>
+                        <div class="export-progress hidden" id="exportProgress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <span class="progress-text" id="progressText">Processing... 0%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Status Messages -->
+        <div class="status-container" id="statusContainer"></div>
+    </div>
+
+    <!-- ✅ Use ONLY app.js -->
+    <script src="app.js"></script>
+</body>
+</html>
